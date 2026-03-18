@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read and write their own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Allow admins to read all user emails for bulk sending
+      allow read: if request.auth != null && 
+        (request.auth.token.email in ['rdivyabharathi2005@gmail.com']);
+    }
+    
+    // Career analysis results
+    match /careerAnalysis/{docId} {
+      allow create: if true; // Allow guests to submit analysis
+      allow read, update, delete: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || 
+         request.auth.token.email in ['rdivyabharathi2005@gmail.com']);
+    }
+    
+    // Job applications
+    match /jobApplications/{docId} {
+      allow create: if true;
+      allow read: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || 
+         request.auth.token.email in ['rdivyabharathi2005@gmail.com']);
+    }
+    
+    // Email logs - Admin only
+    match /emailLogs/{docId} {
+      allow read, write: if request.auth != null && 
+        (request.auth.token.email in ['rdivyabharathi2005@gmail.com']);
+    }
+  }
+}

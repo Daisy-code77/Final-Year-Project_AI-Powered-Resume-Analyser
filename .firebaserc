@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "final-year-project-41ca5"
+  },
+  "targets": {
+    "final-year-project-41ca5": {
+      "hosting": {
+        "default": [
+          "final-year-project-41ca5"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
